@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environment
+venv/
+.env
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Hypothesis
+.hypothesis/
+
+# Pynguin
+.pynguin/
+
+# macOS
+.DS_Store
