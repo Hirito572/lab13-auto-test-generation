@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/lab13.RkOHPR/lab13-auto-test-generation
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.40
+collected 196 items
+
+tests_ai2/test_calc_ai2.py ............................................. [ 22%]
+........................................................................ [ 59%]
+..........................................................x......xx..xxx [ 96%]
+.......                                                                  [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+=========================== short test summary info ============================
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_out_of_range_raises_value_error[lab_above_40] - calc.py:62 accepts lab values above 40 through 50
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_lab_41_must_be_rejected - calc.py:62 accepts lab values above 40 through 50
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_lab_41_is_not_silently_summed - calc.py:62 accepts lab values above 40 through 50
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[41] - calc.py:62 accepts lab values above 40 through 50
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[42] - calc.py:62 accepts lab values above 40 through 50
+XFAIL tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[50] - calc.py:62 accepts lab values above 40 through 50
+======================== 190 passed, 6 xfailed in 0.16s ========================

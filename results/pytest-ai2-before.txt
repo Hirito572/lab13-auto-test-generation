@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/lab13.RkOHPR/lab13-auto-test-generation
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.40
+collected 196 items
+
+ai2_initial.py ......................................................... [ 29%]
+........................................................................ [ 65%]
+..............................................F......FF..FFF.......      [100%]
+
+=================================== FAILURES ===================================
+________ test_total_score_out_of_range_raises_value_error[lab_above_40] ________
+ai2_initial.py:285: in test_total_score_out_of_range_raises_value_error
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_total_score_lab_41_must_be_rejected ___________________
+ai2_initial.py:292: in test_total_score_lab_41_must_be_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_total_score_lab_41_is_not_silently_summed ________________
+ai2_initial.py:302: in test_total_score_lab_41_is_not_silently_summed
+    pytest.fail(
+E   Failed: lab=41 was incorrectly accepted; returned 41
+__________________ test_total_score_lab_above_40_rejected[41] __________________
+ai2_initial.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_total_score_lab_above_40_rejected[42] __________________
+ai2_initial.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_total_score_lab_above_40_rejected[50] __________________
+ai2_initial.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED ai2_initial.py::test_total_score_out_of_range_raises_value_error[lab_above_40]
+FAILED ai2_initial.py::test_total_score_lab_41_must_be_rejected - Failed: DID...
+FAILED ai2_initial.py::test_total_score_lab_41_is_not_silently_summed - Faile...
+FAILED ai2_initial.py::test_total_score_lab_above_40_rejected[41] - Failed: D...
+FAILED ai2_initial.py::test_total_score_lab_above_40_rejected[42] - Failed: D...
+FAILED ai2_initial.py::test_total_score_lab_above_40_rejected[50] - Failed: D...
+======================== 6 failed, 190 passed in 0.17s =========================

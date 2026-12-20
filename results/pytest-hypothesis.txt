@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/lab13.RkOHPR/lab13-auto-test-generation
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.40
+collected 22 items
+
+tests_hypothesis/test_properties.py .......x..............               [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      1     30      1    97%   47
+-----------------------------------------------------
+TOTAL        39      1     30      1    97%
+Coverage JSON written to file results/cov-hypothesis.json
+=========================== short test summary info ============================
+XFAIL tests_hypothesis/test_properties.py::test_total_score_lab_above_40_rejected - calc.py:62 accepts lab=41..50, exceeding 40
+======================== 21 passed, 1 xfailed in 0.56s =========================

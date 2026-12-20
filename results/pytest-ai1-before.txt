@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/lab13.RkOHPR/lab13-auto-test-generation
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.40
+collected 15 items
+
+ai1_initial.py ..............F                                           [100%]
+
+=================================== FAILURES ===================================
+________________________ test_total_score_lab_boundary _________________________
+ai1_initial.py:47: in test_total_score_lab_boundary
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     10     30      6    71%   47, 52-56, 61, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39     10     30      6    71%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ============================
+FAILED ai1_initial.py::test_total_score_lab_boundary - Failed: DID NOT RAISE ...
+========================= 1 failed, 14 passed in 0.12s =========================
