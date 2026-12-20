@@ -1,310 +1,107 @@
+# Лаборатори 13 · Автомат тест үүсгэлт
 
-# Lab 13 — Автомат тест үүсгэлт (Automated Test Generation)
+**Э. Мөнх-Очир · B232270022**
 
-![Python](https://img.shields.io/badge/Python-3.14.5-blue)
-![Pytest](https://img.shields.io/badge/Pytest-8.4.2-green)
-![Pynguin](https://img.shields.io/badge/Pynguin-0.48.0-orange)
-![Hypothesis](https://img.shields.io/badge/Hypothesis-6.170.40-purple)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+F.CSA313 · Программ хангамжийн чанарын баталгаа ба тест
 
-## 1. Ерөнхий мэдээлэл
+## Орчин
 
-| Үзүүлэлт | Мэдээлэл |
+2026-12-20-нд macOS дээр ажиллуулсан `python --version` болон `python -m pip freeze`-ийн [холбогдох мөрүүд](results/versions.txt).
+
+```text
+Python 3.14.5
+hypothesis==6.170.40
+mutmut==3.10.0
+pynguin==0.48.0
+pytest==8.4.2
+pytest-cov==7.1.0
+```
+
+**Гол үр дүн.** `total_score(10, 41, 10, 10, 30)` нь `ValueError` үүсгэх ёстой ч 101 буцаасан. [Спецификацид](calc.py#L12-L15) лабораторийн онооны дээд хязгаар 40 гэж заасан. [62-р мөрийн](calc.py#L62) `lab > 50` нөхцөл 40-өөс их, 50 хүртэлх утгыг зөвшөөрдөг. Туршилтын турш `calc.py`-г хэвээр үлдээв.
+
+## А. Pynguin
+
+[Үүсгэсэн 26 тестээс](tests_pynguin/test_calc.py) 25 нь тэнцэж, нэг нь анхнаасаа `xfail` тэмдэглэгээтэй байсан. [Ажиллуулалтын лог](results/pytest-pynguin.txt) · [Үүсгэлтийн тохиргоо](pynguin-report/pynguin-cli-params.txt)
+
+| Тест | Оролт ба ажиглалт |
 |---|---|
-| Хичээлийн код | F.CSA313 |
-| Хичээлийн нэр | Программ хангамжийн чанарын баталгаа ба тест |
-| Лабораторийн дугаар | 13 |
-| Лабораторийн сэдэв | Автомат тест үүсгэлт |
-| Оюутан | Э. Мөнх-Очир |
-| Python хувилбар | 3.14.5 |
-| Operating System | macOS (Apple Silicon) |
-| Test Framework | pytest 8.4.2 |
-| Coverage Tool | pytest-cov 7.1.0 |
+| `test_0` | 3.4 оноонд F буцаж байгааг шалгана. 60 дээр дүн өөрчлөгдөх эсэхийг энэ ганц утгаар мэдэхгүй. |
+| `test_1` | `gpa(b"G")` нь 71 гэсэн нэг оноо авч, 2.0 буцаана. Мөн хоосон жагсаалтад `ValueError` үүсэхийг шалгана. |
+| `test_6` | Дөрвөн `True`, нэг `False`-ийг 1 ба 0 гэж нэмж 4 гаргана. Лабораторийн онооны дээд заагийг шалгаагүй. |
 
-## 2. Лабораторийн зорилго
+Багцад 41 оноог татгалзах ёстой гэсэн шалгалт байхгүй. Тиймээс энэ алдааг илрүүлээгүй. `test_21`-ийн өмнөх `xfail` нь өөр төрлийн оролтоос шалтгаалдаг. Үүнийг доорх найман тохиолдолд оруулаагүй.
 
-Pynguin, Hypothesis болон LLM-д суурилсан автомат тест үүсгэх гурван аргыг нэг Python модуль (`calc.py`) дээр ашиглан харьцуулах.
+## Б. Hypothesis
 
-Туршилтаар:
-- Автомат тест үүсгэх аргуудын хамралтыг хэмжих.
-- Нуугдсан алдааг илрүүлэх чадварыг шалгах.
-- Үүсгэсэн тестүүдийн чанарыг харьцуулах.
-- Арга тус бүрийн давуу болон сул талыг тодорхойлох.
+[Шинж чанарын тестүүд](tests_hypothesis/test_properties.py) нь гаралтын муж, зөвшөөрсөн утгын олонлог, буруу оролтын алдаа, оноо өсөхөд дүн буурахгүй байх чанар, жагсаалтыг давтахад голч өөрчлөгдөхгүй байх хамаарлыг шалгана.
 
-## 3. Ашигласан технологи
+`test_one_invalid_field_raises` нь ирц, лаборатори, хоёр сорил, шалгалт гэсэн таван талбарын зөвхөн нэгийг өөрчилж, үлдсэн дөрвийг зөв мужид үүсгэнэ. Талбар бүрийн доод, дээд хязгаарыг тусад нь шалгав. Лабораторийн хувьд 50-аас дээш оролтыг тусад нь шалгаснаар зөв ажиллаж байгаа хэсгийг `xfail`-д оруулаагүй.
 
-| Технологи | Хувилбар | Зориулалт |
-|---|---|---|
-| Python | 3.14.5 | Программчлалын хэл |
-| pytest | 8.4.2 | Тест ажиллуулах |
-| pytest-cov | 7.1.0 | Code coverage |
-| Hypothesis | 6.170.40 | Property-based testing |
-| Pynguin | 0.48.0 | Automated test generation |
-| mutmut | 3.10.0 | Mutation testing (нэмэлт) |
+[Анх унасан ажиллуулалтын](results/hypothesis-bug.txt) хумисан жишээ нь `lab=41.0` байв. Дараагийн ажиллуулалт бүрд үүнийг `@example(lab=41.0)`-ээр давтана. [Эцсийн логт](results/pytest-hypothesis.txt) 21 тэнцсэн, нэг хүлээгдсэн алдаа бий.
 
-## 4. Төслийн бүтэц
+## В. AI-аар үүсгэсэн тестүүд
 
-```text
-lab13-auto-test-generation/
-│
-├── calc.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── tests_pynguin/
-│   └── test_calc.py
-│
-├── tests_hypothesis/
-│   └── test_properties.py
-│
-├── tests_ai1/
-│   └── test_calc_ai.py
-│
-└── tests_ai2/
-    └── test_calc_ai2.py
-```
+[AI 1-ийн бүртгэл](prompts/ai1.md) · [AI 2-ын бүртгэл](prompts/ai2.md) · [Хоёр багцыг анх оруулсан commit](https://github.com/Hirito572/lab13-auto-test-generation/commit/64b2f69)
 
-## 5. Орчин тохируулах
+| Багц, үе | Нийт | Тэнцсэн | Унасан | XFAIL | Мөр | Салаа |
+|---|---:|---:|---:|---:|---:|---:|
+| [AI 1, анхны хэсэг](results/pytest-ai1-before.txt) | 15 | 14 | 1 | 0 | [29/39 · 74.4%](results/cov-ai1-before.json) | 20/30 · 66.7% |
+| [AI 1, нэмэлт шалгалттай](results/pytest-ai1.txt) | 28 | 27 | 0 | 1 | [39/39 · 100%](results/cov-ai1-after.json) | 30/30 · 100% |
+| [Claude, тэмдэглэгээнээс өмнө](results/pytest-ai2-before.txt) | 196 | 190 | 6 | 0 | [39/39 · 100%](results/cov-ai2-before.json) | 30/30 · 100% |
+| [Claude, тэмдэглэгээний дараа](results/pytest-ai2.txt) | 196 | 190 | 0 | 6 | [39/39 · 100%](results/cov-ai2-after.json) | 30/30 · 100% |
 
-### 5.1 Virtual Environment үүсгэх
+AI 1-ийн эхний 15 тохиолдлыг хуучин файлын `# Coverage improvement iteration` хүртэлх хэсгээр сэргээн ажиллуулсан. Хамрагдаагүй 47, 52–56, 61, 63, 65, 67-р мөрүүдэд тэтгэлгийн босго, хүчингүй голч, кредит, онооны хязгаарыг шалгах 13 тохиолдол нэмэгдсэн. Эхний тайлангийн 71% нь мөр, салааг нийлүүлсэн дүн байсан. Claude-ийн хадгалагдсан 196 тохиолдол эхнээсээ бүх мөр, салааг хамарсан тул тэмдэглэгээ өөрчлөхөд хамралт өсөөгүй.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+### Унасан найман тохиолдлыг шалгасан нь
 
-### 5.2 Сангууд суулгах
+[Анхны нийт ажиллуулалт](results/pytest-before.txt) · [AI 1](results/ai1-red.txt) · [AI 2](results/ai2-red.txt)
 
-```bash
-pip install -r requirements.txt
-```
-
-### 5.3 Pynguin зөвшөөрөл тохируулах
-
-```bash
-export PYNGUIN_DANGER_AWARE=1
-```
-
-### 5.4 Хувилбар шалгах
-
-```bash
-python --version
-pytest --version
-pynguin --version
-```
-
-## 6. Туршилт A — Pynguin
-
-Pynguin нь search-based automated test generation ашиглан `calc.py` модулийн тестүүдийг автоматаар үүсгэсэн.
-
-### Ажиллуулсан команд
-
-```bash
-pynguin --project-path . --module-name calc \
-    --output-path tests_pynguin \
-    --maximum-search-time 120
-```
-
-### Тест ажиллуулах
-
-```bash
-PYTHONPATH=. pytest tests_pynguin -v
-```
-
-### Coverage хэмжих
-
-```bash
-PYTHONPATH=. pytest tests_pynguin \
-    --cov=calc --cov-report=term --cov-branch
-```
-
-### Үр дүн
-
-| Үзүүлэлт | Үр дүн |
-|---|---:|
-| Нийт тест | 26 |
-| Passed | 25 |
-| XFailed | 1 |
-| Line coverage | 97% |
-| Statements | 39 |
-| Missed statements | 1 |
-| Branches | 30 |
-| Partially covered branches | 1 |
-
-### Ажиглалт
-
-Pynguin нь `calc.py` модулийн одоогийн ажиллагаанд тулгуурлан тест үүсгэсэн. Үүсгэсэн тестүүд нь `letter_grade`, `gpa`, `scholarship`, `total_score` функцуудыг шалгасан.
-
-Pynguin-ийн тестүүд regression testing-д тохиромжтой боловч одоогийн кодын буруу ажиллагааг спецификацтай харьцуулахгүйгээр зөв гэж үзэх эрсдэлтэй.
-
-## 7. Туршилт B — Hypothesis
-
-Hypothesis нь property-based testing ашиглан олон төрлийн оролтын утгыг автоматаар үүсгэж шалгасан.
-
-### Шалгасан шинж чанарууд
-
-1. Муж / инвариант
-2. Гаралтын олонлог
-3. Алдааны гэрээ
-4. Метаморф шинж
-5. Монотон шинж
-6. Scholarship invariant
-7. Total score output range
-8. Нуугдсан алдааны шалгалт
-9. Сөрөг оролтын шалгалт
-10. GPA хоосон жагсаалтын шалгалт
-
-### Ажиллуулсан команд
-
-```bash
-PYTHONPATH=. pytest tests_hypothesis -v
-```
-
-### Coverage
-
-```bash
-PYTHONPATH=. pytest tests_hypothesis \
-    --cov=calc --cov-report=term --cov-branch
-```
-
-### Үр дүн
-
-| Үзүүлэлт | Үр дүн |
-|---|---:|
-| Нийт тест | 10 |
-| Passed | 9 |
-| Failed | 1 |
-| Line coverage | 86% |
-| Statements | 39 |
-| Missed statements | 5 |
-| Branches | 30 |
-| Partially covered branches | 5 |
-
-### Нуугдсан алдааны илрүүлэлт
-
-Hypothesis дараах сөрөг жишээг олсон:
-
-```python
-lab = 41.0
-```
-
-Хүлээгдэж буй үр дүн:
-
-```python
-ValueError
-```
-
-Бодит үр дүн: ValueError үүсээгүй.
-
-Шалтгаан нь `calc.py` дээр лабораторийн онооны дээд хязгаарыг 50 гэж шалгасан байхад спецификацид 40 гэж заасан явдал юм.
-
-
-## 8. Туршилт C — AI-based Test Generation
-
-AI-д суурилсан тест үүсгэлтийн аргаар pytest тестүүдийг боловсруулсан. Параметрчилсэн тест, Boundary Value Analysis болон Error Handling шалгалтуудыг ашигласан.
-
-### AI 1
-
-Файл:
-
-```text
-tests_ai1/test_calc_ai.py
-```
-
-Эхний хувилбарын үр дүн:
-
-| Үзүүлэлт | Үр дүн |
-|---|---:|
-| Нийт тест | 15 |
-| Passed | 14 |
-| Failed | 1 |
-| Line coverage | 71% |
-
-#### Coverage improvement iteration
-
-Эхний coverage тайлангийн дутуу шалгагдсан нөхцөлүүдийг үндэслэн scholarship болон total_score функцүүдэд нэмэлт тестүүд оруулсан.
-
-Сайжруулсны дараах үр дүн:
-
-| Үзүүлэлт | Үр дүн |
-|---|---:|
-| Нийт тест | 28 |
-| Passed | 27 |
-| Failed | 1 |
-| Line coverage | 100% |
-| Branch coverage | 100% |
-
-Coverage 71%-аас 100% болж нэмэгдсэн. Гэхдээ `test_total_score_lab_boundary` тест унасан хэвээр байгаа нь лабораторийн оноо 40-өөс их үед систем ValueError үүсгэхгүй байгааг харуулсан.
-
-
-### AI 2 — Claude
-
-Ашигласан AI assistant: Claude
-
-Файл:
-
-```text
-tests_ai2/test_calc_ai2.py
-```
-
-Claude-д `calc.py` функцүүдийн шаардлага болон тест үүсгэх нөхцөлийг өгч, pytest тестийн багц үүсгүүлсэн.
-
-Үр дүн:
-
-| Үзүүлэлт | Үр дүн |
-|---|---:|
-| Нийт тест | 196 |
-| Passed | 190 |
-| Failed | 6 |
-| Line coverage | 100% |
-| Branch coverage | 100% |
-
-Claude-ийн үүсгэсэн тестүүд `letter_grade`, `gpa`, `scholarship`, `total_score` функцүүдийг шалгасан.
-
-Зургаан тест `total_score()` функцэд лабораторийн оноо 40-өөс их үед ValueError үүсэхгүй байгааг илрүүлсэн.
-
-Claude-ийн эхний хувилбарт scholarship-ийн босгыг буруу таамагласан байсан тул бодит `calc.py` спецификацтай нийцүүлэн засварласан.
-
-
-### Илрүүлсэн алдаа
-
-`total_score()` функцийн лабораторийн онооны дээд хязгаар 40 байх ёстой боловч 41 гэсэн утгыг хүлээн авч байна. Тестүүд энэ алдааг илрүүлсэн. Лабораторийн даалгаврын хүрээнд эх кодыг өөрчлөлгүй үлдээсэн.
-
-## 9. Нэгдсэн харьцуулалт
-
-| Арга | Line Coverage | Тестийн үр дүн | Нуугдсан алдаа |
+| Багц ба тест | Анхны тестийн мөр | Зөрчил | Шийдвэр |
 |---|---:|---|---|
-| Pynguin | 97% | 25 PASS, 1 XFAIL | Илрүүлээгүй |
-| Hypothesis | 86% | 9 PASS, 1 FAIL | Илрүүлсэн |
-| AI 1 — эхний хувилбар | 71% | 14 PASS, 1 FAIL | Илрүүлсэн |
-| AI 1 — сайжруулсан | 100% | 27 PASS, 1 FAIL | Илрүүлсэн |
-| AI 2 | 86% | 15 PASS, 1 FAIL | Илрүүлсэн |
+| Hypothesis · `test_total_score_lab_above_40_rejected` | 73 | Код, `calc.py:62` | 41.0-ийг `@example`-д тогтоож, strict xfail тавив. |
+| AI 1 · `test_total_score_lab_boundary` | 47 | Код, `calc.py:62` | 101 буцсан тохиолдлыг strict xfail болгож хадгалав. |
+| Claude · `test_total_score_out_of_range_raises_value_error[lab_above_40]` | 285 | Код, `calc.py:62` | Зөвхөн тухайн параметрийг strict xfail болгов. |
+| Claude · `test_total_score_lab_41_must_be_rejected` | 292 | Код, `calc.py:62` | 41-д алдаа хүлээсэн шалгалтыг strict xfail болгов. |
+| Claude · `test_total_score_lab_41_is_not_silently_summed` | 302 | Код, `calc.py:62` | Бусад оноо 0 байхад 41 буцсаныг strict xfail-аар үлдээв. |
+| Claude · `test_total_score_lab_above_40_rejected[41]` | 314 | Код, `calc.py:62` | Дээд хязгаараас нэгээр их утгыг strict xfail болгов. |
+| Claude · `test_total_score_lab_above_40_rejected[42]` | 314 | Код, `calc.py:62` | 42-ын параметрт strict xfail тавив. |
+| Claude · `test_total_score_lab_above_40_rejected[50]` | 314 | Код, `calc.py:62` | 50-ийг strict xfail болгож, 100-г энгийн тест хэвээр үлдээв. |
 
-*Тайлбар: AI 1-ийн сайжруулсан хувилбарын branch coverage мөн 100% болсон. Бусад аргын branch coverage-ийг тусад нь баталгаажуулаагүй.*
+Бүх найман тохиолдолд `ValueError` хүлээсэн нь спецификацитай таарсан. `xfail(strict=True)` тавьсан тул шалтгаан арилмагц `XPASS(strict)` болж, тэмдэглэгээг шинэчлэх шаардлагатайг харуулна. Өмнөх тайланд Claude тэтгэлгийн босгыг буруу таамагласан гэж тэмдэглэсэн. Энэ нь AI-ийн хүлээлтийн алдаа байсан бөгөөд хадгалагдсан тестүүдэд босгыг зассан байв. Анхны буруу хувилбарын мөр хадгалагдаагүй тул дээрх найман алдаанд тооцоогүй.
 
-## 10. Дүгнэлт
+## Нэгдсэн харьцуулалт
 
-Pynguin нь кодын ажиллагааг судалж автоматаар regression тест үүсгэхэд үр дүнтэй байсан. Гэвч одоогийн кодын зан төлөвт тулгуурласан тест үүсгэдэг тул спецификацтай зөрчилдөх алдааг заавал илрүүлнэ гэсэн баталгаа байхгүй. Hypothesis нь өргөн хүрээний оролтын утгуудыг шалгаж, лабораторийн онооны хязгаарын алдааг илрүүлсэн. AI-д суурилсан тестүүд нь ойлгомжтой, параметрчилсэн тест үүсгэхэд тохиромжтой байв. AI 1-ийн тестүүдэд нэмэлт шалгалт оруулснаар line болон branch coverage 100% болсон. Гэсэн хэдий ч нэг тест унасан хэвээр байгаа нь системд бодит алдаа байгааг харуулж байна. Coverage өндөр байх нь систем бүрэн зөв ажиллаж байгааг илэрхийлдэггүй. Иймээс тестийн үр дүнг зөвхөн coverage-ээр бус, шаардлагын дагуу шалгаж үнэлэх хэрэгтэй. Автомат тест үүсгэх эдгээр аргыг хослуулан ашиглах нь программ хангамжийн чанарыг сайжруулахад ач холбогдолтой.
+| Арга | Мөрийн хамралт | Салааны хамралт | PASS / XFAIL | 40-ийн заагийн алдааг илрүүлсэн эсэх |
+|---|---:|---:|---:|---|
+| [Pynguin](results/cov-pynguin.json) | 38/39 · 97.4% | 29/30 · 96.7% | 25 / 1 | Үгүй |
+| [Hypothesis](results/cov-hypothesis.json) | 38/39 · 97.4% | 29/30 · 96.7% | 21 / 1 | Тийм, 41.0 |
+| [AI 1, анхны загвар тодорхойгүй](results/cov-ai1-after.json) | 39/39 · 100% | 30/30 · 100% | 27 / 1 | Тийм, 1 тохиолдол |
+| [AI 2 · Claude](results/cov-ai2-after.json) | 39/39 · 100% | 30/30 · 100% | 190 / 6 | Тийм, 6 тохиолдол |
 
+[Хамралтын тооцоо](results/coverage.txt) · [Нийт дүн](results/pytest-final.txt) — **263 тэнцсэн, 9 хүлээгдсэн алдаа, 0 гэнэтийн алдаа**. Эхний 251 тэнцсэн тест дээр 12 шалгалт нэмэгдсэн.
 
-## 11. Git хувилбарын удирдлага
-
-Төслийн өөрчлөлтүүдийг Git ашиглан үе шаттай бүртгэнэ.
+## Давтан ажиллуулах
 
 ```bash
-git init
-git add .
-git commit -m "chore: initialize Lab13 project"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q -rx
+for suite in pynguin hypothesis ai1 ai2
+do
+  python -m pytest "tests_$suite" -q -rx --cov=calc --cov-branch --cov-report=term-missing --cov-report="json:cov-$suite.json"
+  python covpct.py "cov-$suite.json"
+done
 ```
 
-## 12. GitHub Repository
+## Дүгнэлт
 
-**Repository:** https://github.com/Hirito572/lab13-auto-test-generation
-
-## 13. Ашигласан эх сурвалж
-
-- Pynguin Documentation: https://pynguin.readthedocs.io/
-- Hypothesis Documentation: https://hypothesis.readthedocs.io/
-- pytest Documentation: https://docs.pytest.org/
-- pytest-cov Documentation: https://pytest-cov.readthedocs.io/
+Pynguin, Hypothesis хоёр ижил хувьтай гарсан ч зөвхөн Hypothesis лабораторийн онооны зөрчлийг илрүүлсэн.
+Pynguin-д 53-р мөр, Hypothesis-д 47-р мөр хамрагдаагүй учраас ижил хувь нь шалгасан нөхцөлүүд ижил гэсэн үг биш.
+Хуучин системийн ажиллагаа өөрчлөгдөх эсэхийг ажиглахад Pynguin-ийн тестүүдийг ашиглаж болно.
+Оноо, үнэ зэрэг хязгаартай утга дээр Hypothesis нэг талбарын зөрчлийг жижиг жишээгээр давтан харуулахад тустай.
+AI-д зөвхөн хэрэгжүүлэлтийг өгвөл 50-ийг зөв хязгаар гэж үзэх эрсдэлтэй.
+Харин шаардлагад 40 гэж заасан учир 41-д ямар хариу хүлээхийг кодоос үл хамааран тогтоож чадсан.
+AI 1-ийн 28, Claude-ийн 196 тохиолдол хоёулаа 100 хувийн хамралтад хүрч, нэг шалтгаантай алдааг барьсан.
+Иймээс тестийн тоо болон хамралтаар хэдэн өөр алдаа илэрснийг дүгнэх боломжгүй.
+Цаашид шинэ дүрмийн заагийг эхлээд шаардлагаас гаргаж, дараа нь хамрагдаагүй салаанд нэмэлт тест бичих нь үр дүнтэй.
