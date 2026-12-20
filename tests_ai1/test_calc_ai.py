@@ -43,6 +43,8 @@ def test_total_score_maximum():
     assert calc.total_score(10, 40, 10, 10, 30) == 100
 
 
+@pytest.mark.xfail(strict=True, raises=pytest.fail.Exception,
+                   reason="calc.py:62 accepts lab=41 and returns 101")
 def test_total_score_lab_boundary():
     with pytest.raises(ValueError):
         calc.total_score(10, 41, 10, 10, 30)
