@@ -1,0 +1,19 @@
+..............F                                                          [100%]
+=================================== FAILURES ===================================
+________________________ test_total_score_lab_boundary _________________________
+before_iteration/test_before_iteration.py:47: in test_total_score_lab_boundary
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     10     30      6    71%   47, 52-56, 61, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39     10     30      6    71%
+=========================== short test summary info ============================
+FAILED before_iteration/test_before_iteration.py::test_total_score_lab_boundary
+1 failed, 14 passed in 0.10s
+{'covered_lines': 29, 'num_statements': 39, 'percent_covered': 71.01449275362319, 'percent_covered_display': '71', 'missing_lines': 10, 'excluded_lines': 0, 'percent_statements_covered': 74.35897435897436, 'percent_statements_covered_display': '74', 'num_branches': 30, 'num_partial_branches': 6, 'covered_branches': 20, 'missing_branches': 10, 'percent_branches_covered': 66.66666666666667, 'percent_branches_covered_display': '67'}

@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /private/tmp/lab13.RkOHPR/lab13-auto-test-generation
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.40
+collected 10 items
+
+tests_hypothesis/test_properties.py .......F..                           [100%]
+
+=================================== FAILURES ===================================
+____________________ test_total_score_lab_above_40_rejected ____________________
+tests_hypothesis/test_properties.py:72: in test_total_score_lab_above_40_rejected
+    def test_total_score_lab_above_40_rejected(lab):
+                   ^^^
+tests_hypothesis/test_properties.py:73: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+E   Failing test case: test_total_score_lab_above_40_rejected(
+E       lab=41.0,
+E   )
+E   Explanation:
+E       These lines were always and only run by failing test cases:
+E           /private/tmp/lab13.RkOHPR/lab13-auto-test-generation/calc.py:64
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      5     30      5    86%   42, 47, 61, 65, 67
+-----------------------------------------------------
+TOTAL        39      5     30      5    86%
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-20--e797d448.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_lab_above_40_rejected
+========================= 1 failed, 9 passed in 0.50s ==========================

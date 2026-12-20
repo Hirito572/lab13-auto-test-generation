@@ -1,0 +1,18 @@
+..............F.............                                             [100%]
+=================================== FAILURES ===================================
+________________________ test_total_score_lab_boundary _________________________
+tests_ai1/test_calc_ai.py:47: in test_total_score_lab_boundary
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc_ai.py::test_total_score_lab_boundary - Failed: DID...
+1 failed, 27 passed in 0.11s

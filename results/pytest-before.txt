@@ -1,0 +1,65 @@
+..............F......................................................... [ 27%]
+........................................................................ [ 55%]
+...........................................................F......FF..FF [ 83%]
+F..............F.......................x....                             [100%]
+=================================== FAILURES ===================================
+________________________ test_total_score_lab_boundary _________________________
+tests_ai1/test_calc_ai.py:47: in test_total_score_lab_boundary
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_total_score_out_of_range_raises_value_error[lab_above_40] ________
+tests_ai2/test_calc_ai2.py:285: in test_total_score_out_of_range_raises_value_error
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_total_score_lab_41_must_be_rejected ___________________
+tests_ai2/test_calc_ai2.py:292: in test_total_score_lab_41_must_be_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_total_score_lab_41_is_not_silently_summed ________________
+tests_ai2/test_calc_ai2.py:302: in test_total_score_lab_41_is_not_silently_summed
+    pytest.fail(
+E   Failed: lab=41 was incorrectly accepted; returned 41
+__________________ test_total_score_lab_above_40_rejected[41] __________________
+tests_ai2/test_calc_ai2.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_total_score_lab_above_40_rejected[42] __________________
+tests_ai2/test_calc_ai2.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_total_score_lab_above_40_rejected[50] __________________
+tests_ai2/test_calc_ai2.py:314: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_total_score_lab_above_40_rejected ____________________
+tests_hypothesis/test_properties.py:72: in test_total_score_lab_above_40_rejected
+    def test_total_score_lab_above_40_rejected(lab):
+                   ^^^
+tests_hypothesis/test_properties.py:73: in test_total_score_lab_above_40_rejected
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+E   Failing test case: test_total_score_lab_above_40_rejected(
+E       lab=41.0,
+E   )
+E   Explanation:
+E       These lines were always and only run by failing test cases:
+E           /private/tmp/lab13.RkOHPR/lab13-auto-test-generation/calc.py:64
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-20--e797d448.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc_ai.py::test_total_score_lab_boundary - Failed: DID...
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_out_of_range_raises_value_error[lab_above_40]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_41_must_be_rejected
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_41_is_not_silently_summed
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[41]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[42]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_above_40_rejected[50]
+FAILED tests_hypothesis/test_properties.py::test_total_score_lab_above_40_rejected
+8 failed, 251 passed, 1 xfailed in 0.66s
