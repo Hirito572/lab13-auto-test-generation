@@ -1,24 +1,18 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-
-# Virtual environment
 venv/
-.env
-
-# Pytest
+.venv/
+__pycache__/
 .pytest_cache/
-
-# Coverage
-.coverage
-htmlcov/
-
-# Hypothesis
 .hypothesis/
-
-# Pynguin
-.pynguin/
-
-# macOS
+.coverage
+mutants/
+*.docx
+starter.zip
 .DS_Store
+.idea/
+.vscode/
+
+.env
+*.py[cod]
+htmlcov/
+.pynguin/
+*.zip

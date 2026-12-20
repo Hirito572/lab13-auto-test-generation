@@ -71,7 +71,7 @@ def test_total_score_valid_range(att, lab, quiz1, quiz2, exam):
 # 8. Нуугдсан алдааны шалгалт: lab 40-өөс их бол ValueError
 @pytest.mark.xfail(strict=True, raises=pytest.fail.Exception,
                    reason="calc.py:62 accepts lab=41..50, exceeding 40")
-@example(lab=41)
+@example(lab=41.0)
 @given(lab=st.floats(min_value=40.01, max_value=60, allow_nan=False))
 def test_total_score_lab_above_40_rejected(lab):
     with pytest.raises(ValueError):
@@ -102,3 +102,24 @@ def test_gpa_repeating_scores_preserves_average(scores):
 def test_total_score_above_50_still_rejected(lab):
     with pytest.raises(ValueError):
         calc.total_score(5, lab, 5, 5, 15)
+
+
+# Нэг талбарыг л мужаас гаргаж бусад дөрвийг хүчинтэй байлгана.
+LIMITS = (10, 40, 10, 10, 30)
+VALID_PARTS = st.tuples(*(st.integers(0, upper) for upper in LIMITS))
+
+
+@pytest.mark.parametrize("field", range(5), ids=["att", "lab", "quiz1", "quiz2", "exam"])
+@pytest.mark.parametrize("side", ["below", "above"])
+@given(parts=VALID_PARTS, distance=st.integers(min_value=1, max_value=1000))
+def test_one_invalid_field_raises(field, side, parts, distance):
+    args = list(parts)
+    if side == "below":
+        args[field] = -distance
+    elif field == 1:
+        # 41–50 is checked separately by the pinned regression above.
+        args[field] = 50 + distance
+    else:
+        args[field] = LIMITS[field] + distance
+    with pytest.raises(ValueError):
+        calc.total_score(*args)
